@@ -1,0 +1,15 @@
+.wp/
+.DS_Store
+logs/
+.env
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+*.egg

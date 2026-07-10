@@ -1,0 +1,16 @@
+[project]
+name = "edgerunner"
+version = "0.1.0"
+description = "EURUSD M1 breakout paper-trading (forward-only MT5 data)"
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+mt5 = ["MetaTrader5>=5.0.45"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

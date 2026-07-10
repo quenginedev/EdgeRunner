@@ -1,0 +1,33 @@
+# EdgeRunner defaults — edit here, not source (A-15)
+
+starting_equity: 50.0
+
+broker:
+  spread_pips: 0.8
+  slippage_pips: 0.3
+  commission_per_lot_side: 3.5
+
+risk:
+  base_pct: 1.0
+  milestones:
+    - equity_pct_gain: 50
+      risk_pct: 1.25
+    - equity_abs: 75
+      risk_pct: 1.5
+    - equity_pct_gain: 100
+      risk_pct: 2.0
+
+strategy:
+  lookback_bars: 20
+  stop_loss_pips: 5
+  take_profit_r: 1.5
+  time_stop_bars: 0
+  spread_max_pips: 1.5
+
+warmup:
+  max_bars: 100
+
+dashboard:
+  host: 127.0.0.1
+  port: 8766
+  logs_root: logs
