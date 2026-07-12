@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import time
 from dataclasses import dataclass, field
 from typing import Literal
 
@@ -36,6 +37,7 @@ class LedgerEntry:
 @dataclass
 class PaperEngine:
     config: dict
+    apply_delays: bool = True
     _start: float = field(init=False)
     _equity: float = field(init=False)
     _risk_pct: float = field(init=False)
@@ -48,6 +50,8 @@ class PaperEngine:
     _open: LedgerEntry | None = field(init=False, default=None)
     _entry_mid: float = field(init=False, default=0.0)
     _entry_comm: float = field(init=False, default=0.0)
+    _entry_delay_ms: int = field(init=False, default=0)
+    _exit_delay_ms: int = field(init=False, default=0)
 
     def __post_init__(self) -> None:
         self._start = float(self.config["starting_equity"])
@@ -59,6 +63,8 @@ class PaperEngine:
         self._spread_pips = float(broker["spread_pips"])
         self._slip_pips = float(broker["slippage_pips"])
         self._comm_side = float(broker["commission_per_lot_side"])
+        self._entry_delay_ms = int(broker.get("entry_delay_ms", 0))
+        self._exit_delay_ms = int(broker.get("exit_delay_ms", 0))
         self.ledger = []
 
     @property
@@ -117,6 +123,8 @@ class PaperEngine:
         pos: OpenPosition,
         spread: SpreadQuote,
     ) -> LedgerEntry | None:
+        if self.apply_delays and self._entry_delay_ms > 0:
+            time.sleep(self._entry_delay_ms / 1000)
         if self._open is not None:
             return None
         sp = self._spread_for(spread)
@@ -146,6 +154,8 @@ class PaperEngine:
         return entry
 
     def on_exit(self, exit_ev: ExitEvent, spread: SpreadQuote) -> LedgerEntry | None:
+        if self.apply_delays and self._exit_delay_ms > 0:
+            time.sleep(self._exit_delay_ms / 1000)
         entry = self._open
         if entry is None:
             return None

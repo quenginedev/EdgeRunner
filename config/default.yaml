@@ -6,6 +6,9 @@ broker:
   spread_pips: 0.8
   slippage_pips: 0.3
   commission_per_lot_side: 3.5
+  # Simulated place/close latency (ms); 0 = instant. Harness (--harness) bypasses these.
+  entry_delay_ms: 100
+  exit_delay_ms: 300
 
 risk:
   base_pct: 1.0

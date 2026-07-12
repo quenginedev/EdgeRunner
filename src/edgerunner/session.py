@@ -202,7 +202,7 @@ def run_harness(config: dict) -> int:
     state = SessionState(float(config["starting_equity"]))
     state.update(session_dir=str(session_dir))
     strategy = BreakoutStrategy(config)
-    paper = PaperEngine(config)
+    paper = PaperEngine(config, apply_delays=False)
     base = 1_700_000_000 - (1_700_000_000 % 86400)
     n = int(config["strategy"]["lookback_bars"])
     sp = SpreadQuote(pips=0.8, source="tick")

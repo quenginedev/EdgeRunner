@@ -32,6 +32,8 @@ Default ports: live UI `8765`, dashboard `8766` (both configurable via `config/d
 
 Loads `config/default.yaml` (override with `EDGERUNNER_CONFIG`). Edit config to change broker costs, risk, strategy params — no source edits needed.
 
+`broker.entry_delay_ms` / `broker.exit_delay_ms` add wall-clock wait (ms) before paper entry/exit fills in live sessions (default `0`). Dev harness (`python -m edgerunner --harness`) bypasses delays regardless of config.
+
 ## Safety
 
 - MT5 order APIs are blocked at the wrapper layer (guard always on).
